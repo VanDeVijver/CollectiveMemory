@@ -19,9 +19,6 @@ namespace CollectiveMemory.ViewModels
         [StringLength(500), Display(Name = "Video link")]
         public string? VideoUrl { get; set; }
 
-        [StringLength(500), Display(Name = "Preview image link")]
-        public string? PosterUrl { get; set; }
-
         /// <summary>Set by validation when a file passes the content check.</summary>
         public string? VideoContentType { get; private set; }
 
@@ -65,13 +62,6 @@ namespace CollectiveMemory.ViewModels
             {
                 yield return new ValidationResult(
                     "Use a YouTube link, or an https link to an .mp4 or .webm file.", [nameof(VideoUrl)]);
-            }
-
-            if (!string.IsNullOrWhiteSpace(PosterUrl)
-                && !(Uri.TryCreate(PosterUrl, UriKind.Absolute, out var poster) && poster.Scheme == Uri.UriSchemeHttps))
-            {
-                yield return new ValidationResult(
-                    "The preview image must be an https link.", [nameof(PosterUrl)]);
             }
         }
     }

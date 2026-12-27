@@ -34,18 +34,12 @@
 
             <p class="text-muted text-center my-2">or</p>
 
-            <div class="mb-3">
+            <div class="mb-4">
                 <label asp-for="VideoUrl" class="form-label"></label>
                 <input asp-for="VideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
                 <div class="form-text">
                     A YouTube link (youtube.com or youtu.be), or an https link straight to an .mp4 / .webm file.
                 </div>
-            </div>
-
-            <div class="mb-4">
-                <label asp-for="PosterUrl" class="form-label"></label>
-                <input asp-for="PosterUrl" class="form-control" placeholder="https://..." />
-                <div class="form-text">Optional. Only used for direct .mp4/.webm links; uploaded files show their first frame and YouTube its own preview.</div>
             </div>
 
             <div class="d-flex gap-2">

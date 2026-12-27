@@ -1,34 +1,37 @@
 ﻿@model CollectiveMemory.ViewModels.HomeIndexViewModel
 @{
-    ViewData["Title"] = "Collective Memory";
+    ViewData["Title"] = "Home";
 }
 
 <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
 <section class="cm-hero cm-fullbleed cm-paper d-flex align-items-center">
     <div class="cm-waves" aria-hidden="true"></div>
+    <div class="container text-center">
+        <p class="cm-hero-kicker mb-2">A tribute to Crosby, Stills, Nash &amp; Young</p>
+        <h1 class="cm-hero-title">Collective <span class="text-nowrap">Memory XL</span></h1>
+        <video class="cm-about-photo cm-hero-video" controls playsinline preload="none" width="1024" height="576"
+               aria-label="Collective Memory live: violin intro"
+               poster="~/media/hero-violin-poster.webp" src="~/media/hero-violin.mp4"></video>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════ BIOGRAPHY ═══════════════════════════════ -->
+<section id="bio" class="cm-section">
     <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-7">
-                <p class="cm-hero-kicker mb-2">A tribute to Crosby, Stills, Nash &amp; Young</p>
-                <h1 class="cm-hero-title">Collective Memory</h1>
-                <p class="cm-hero-subtitle">
-                    Harmonies up front, ringing guitars, and the songs that shaped an era—brought to
-                    life with care, energy, and a love for the originals.
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="cm-section-title">Biography</h2>
+                @* Placeholder text until Eric's biography arrives. *@
+                <p class="cm-section-lead mx-auto">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
+                    ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
+                    ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 </p>
-                <div class="cm-hero-actions">
-                    <a href="#clips" class="btn btn-primary btn-lg me-2">Watch now</a>
-                    <a href="#shows" class="btn btn-outline-light btn-lg">See upcoming shows</a>
-                </div>
-                <figure class="cm-hero-photo">
-                    <img src="~/images/CMXL_lichtletters_sepia.webp" alt="Lichtletters CMXL op het podium" lang="nl"
-                         class="cm-about-photo" width="1086" height="724" loading="lazy" />
-                    <figcaption lang="nl">Foto: Bert Walraet</figcaption>
-                </figure>
-            </div>
-            <div class="col-lg-5 d-none d-lg-block">
-                <div class="cm-hero-card">
-                    <img src="~/images/Logo_CMXL.webp" alt="Collective Memory XL logo" class="cm-hero-card-image" />
-                </div>
+                <p class="cm-section-lead mx-auto">
+                    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+                    nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+                    deserunt mollit anim id est laborum.
+                </p>
             </div>
         </div>
     </div>
@@ -41,7 +44,7 @@
         <div class="row justify-content-center text-center">
             <div class="col-lg-8">
                 <h2 class="cm-section-title">About the band</h2>
-                <p class="cm-section-lead">
+                <p class="cm-section-lead mx-auto">
                     Collective Memory is a tribute band celebrating the timeless music of
                     Crosby, Stills, Nash &amp; Young—faithful to the spirit, bold on stage.
                 </p>

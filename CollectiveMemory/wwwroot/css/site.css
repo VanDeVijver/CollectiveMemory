@@ -52,6 +52,7 @@ body {
 
 .navbar {
   box-shadow: 0 10px 24px rgba(38, 23, 15, 0.10);
+  z-index: 1030; /* the dropdown menu must stay above the hero, which would otherwise catch its clicks */
 }
 
 /* On phones the navbar's own menu button already hides these links: show them directly there,
@@ -160,23 +161,6 @@ body {
     7px 7px 0 rgba(255, 210, 60, 0.70);
 }
 
-.cm-hero-subtitle {
-  max-width: 32rem;
-  color: rgba(38, 23, 15, 0.88);
-  font-size: 1.06rem;
-}
-.cm-hero-card-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 1.25rem;
-  border: 2px solid rgba(38, 23, 15, 0.72);
-}
-
-.cm-hero-actions {
-  margin-top: 1.8rem;
-}
-
 .btn-primary {
   --cm-btn-shadow: rgba(38, 23, 15, 0.35);
   background: linear-gradient(135deg, #ff5a28, #c83b18);
@@ -204,17 +188,6 @@ body {
 .btn-outline-light:hover {
   background-color: rgba(38, 23, 15, 0.08);
   color: rgba(38, 23, 15, 0.95);
-}
-
-.cm-hero-card {
-  background:
-    radial-gradient(circle at top left, rgba(255, 210, 60, 0.35), transparent 55%),
-    radial-gradient(circle at bottom right, rgba(80, 120, 255, 0.22), transparent 62%),
-    rgba(247, 234, 215, 0.82);
-  border-radius: 1.25rem;
-  padding: 1.75rem 1.5rem;
-  box-shadow: 18px 18px 0 rgba(38, 23, 15, 0.24);
-  border: 2px solid rgba(38, 23, 15, 0.72);
 }
 
 .cm-hero-card-label {
@@ -291,22 +264,19 @@ body {
   box-shadow: 12px 12px 0 rgba(38, 23, 15, 0.24);
 }
 
-/* Hero photo: as wide as the text above it, framed like the about photo */
-.cm-hero-photo {
-  position: relative; /* above .cm-waves, which would tint the photo */
-  max-width: 32rem;
-  margin: 2.5rem 0 0;
+.cm-hero .cm-hero-title {
+  font-size: clamp(2.8rem, 5.6vw, 4.4rem); /* fits on one line from tablets up */
 }
 
-.cm-hero-photo figcaption {
-  margin-top: 1.75rem; /* clears the photo's shadow */
-  font-size: 0.85rem;
-  color: rgba(38, 23, 15, 0.72);
+.cm-hero-video {
+  position: relative; /* above .cm-waves, which would tint the picture */
+  max-width: 50rem;
+  margin: 2.5rem auto 0;
 }
 
-/* same shadow as the logo card; phones keep the smaller one so it fits beside the photo */
+/* bigger shadow than the about photo; phones keep the smaller one so it fits beside the video */
 @media (min-width: 768px) {
-  .cm-hero-photo .cm-about-photo {
+  .cm-hero-video {
     box-shadow: 18px 18px 0 rgba(38, 23, 15, 0.24);
   }
 }
@@ -316,12 +286,26 @@ body {
 #memberCarousel .carousel-item {
     display: block;
     visibility: hidden;
+    opacity: 0;
+    transform: none;
 }
 
-#memberCarousel .carousel-item.active,
-#memberCarousel .carousel-item-next,
-#memberCarousel .carousel-item-prev {
+#memberCarousel .carousel-item.active {
     visibility: visible;
+    opacity: 1;
+}
+
+/* One after the other: the old member fades out first. Bootstrap only makes the new one .active
+   when that is done, and that is what starts its fade-in. */
+#memberCarousel .carousel-item.active.carousel-item-start,
+#memberCarousel .carousel-item.active.carousel-item-end {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #memberCarousel .carousel-item {
+        transition: opacity 0.4s ease;
+    }
 }
 
 /* Two-column grid card */
@@ -679,6 +663,20 @@ body {
   display: block;
   object-fit: cover;
   border: 0;
+}
+
+/* YouTube clips: our own thumbnail, swapped for the player on click */
+.cm-clip-youtube {
+  padding: 0;
+  background: url("/images/CMXL_lichtletters_sepia.webp") center / cover;
+  color: #fff7ea;
+}
+
+.cm-clip-youtube span {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(38, 23, 15, 0.8);
 }
 
 /* Carousels with arrows in the side gutters (clips and members): the arrows never cover the slide */

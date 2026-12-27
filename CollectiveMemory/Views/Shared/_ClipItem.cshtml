@@ -10,14 +10,13 @@
         <div class="cm-clip-media">
             @if (Model.YouTubeEmbedUrl is { } embed)
             {
-                <iframe class="cm-clip-video" src="@embed" title="@Model.Title" loading="lazy"
-                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <button type="button" class="cm-clip-video cm-clip-youtube" data-embed="@embed"
+                        aria-label="Play @Model.Title"><span aria-hidden="true">&#9654;&#xFE0E;</span></button>
             }
             else
             {
                 <video class="cm-clip-video" controls preload="@(ViewData["Preload"] ?? "metadata")" playsinline
-                       poster="@Model.PosterUrl" src="@(Model.VideoUrl)#t=0.1"></video>
+                       poster="~/images/CMXL_lichtletters_sepia.webp" src="@Model.VideoUrl"></video>
             }
         </div>
         @if (ViewData["ClipDelete"] is true)
