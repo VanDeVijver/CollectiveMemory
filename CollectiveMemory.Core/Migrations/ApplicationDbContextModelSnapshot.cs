@@ -140,6 +140,9 @@ namespace CollectiveMemory.Core.Migrations
                     b.Property<bool>("HasUploadedVideo")
                         .HasColumnType("boolean");
 
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
                     b.Property<string>("PosterUrl")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
@@ -171,6 +174,7 @@ namespace CollectiveMemory.Core.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             HasUploadedVideo = false,
+                            Position = 1,
                             PosterUrl = "/media/clips/posters/clip-1.jpg",
                             Subtitle = "Gavere · Apr 2026",
                             Title = "Live at Isorex Arena",
@@ -181,6 +185,7 @@ namespace CollectiveMemory.Core.Migrations
                             Id = 2,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             HasUploadedVideo = false,
+                            Position = 2,
                             PosterUrl = "/media/clips/posters/clip-2.jpg",
                             Subtitle = "Gavere · Apr 2026",
                             Title = "Live at Isorex Arena",
@@ -191,6 +196,7 @@ namespace CollectiveMemory.Core.Migrations
                             Id = 3,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             HasUploadedVideo = false,
+                            Position = 3,
                             PosterUrl = "/media/clips/posters/clip-3.jpg",
                             Subtitle = "Gavere · Apr 2026",
                             Title = "Live at Isorex Arena",

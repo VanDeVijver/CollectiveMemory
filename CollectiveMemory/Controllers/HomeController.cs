@@ -60,9 +60,9 @@ namespace CollectiveMemory.Controllers
 
                 Shows = UpcomingShows(shows),
 
-                // Newest clips first; the page shows them three at a time.
+                // In the order the band chose; the page shows them three at a time.
                 Clips = (clipsResult.Data ?? [])
-                    .OrderByDescending(c => c.CreatedAt).ThenBy(c => c.Id)
+                    .OrderBy(c => c.Position).ThenBy(c => c.Id)
                     .Select(ClipViewModel.From).ToList()
             };
 

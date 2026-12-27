@@ -1,8 +1,10 @@
 ﻿@model CollectiveMemory.ViewModels.AdminClipsViewModel
 @{
     ViewData["Title"] = "Manage clips";
-    ViewData["ClipDelete"] = true;
+    ViewData["ClipTools"] = true;
 }
+
+<partial name="_AdminIcons" />
 
 <section class="cm-section">
     <div class="container">
@@ -17,25 +19,20 @@
         {
             <div class="alert alert-success">@message</div>
         }
-        @if (TempData["AdminError"] is string error)
-        {
-            <div class="alert alert-danger">@error</div>
-        }
-
-        <p class="cm-section-lead">
-            The website shows clips three at a time, newest first. This is how they look to visitors.
-        </p>
+        <div class="alert alert-danger" id="pageError" role="alert" hidden="@(TempData.Peek("AdminError") is null)">@TempData["AdminError"]</div>
 
         @if (Model.Clips.Any())
         {
-            <div class="row gy-4 mt-1">
+            <form asp-action="ReorderClips" method="post" id="orderForm" hidden></form>
+
+            <ul class="cm-photo-grid cm-clip-grid cm-sortable" id="clipOrder">
                 @foreach (var clip in Model.Clips)
                 {
-                    <div class="col-md-6 col-lg-4">
+                    <li class="cm-photo-edit" data-id="@clip.Id">
                         <partial name="_ClipItem" model="clip" />
-                    </div>
+                    </li>
                 }
-            </div>
+            </ul>
         }
         else
         {
@@ -43,3 +40,14 @@
         }
     </div>
 </section>
+
+@section Scripts {
+    @if (Model.Clips.Any())
+    {
+        <script src="~/js/sortable.js" asp-append-version="true"></script>
+        <script>
+            // The card can be dragged by everything around the video.
+            makeSortable(document.getElementById("clipOrder"), document.getElementById("orderForm"), ".cm-clip-card, .cm-clip-body, .cm-clip-title, .cm-clip-meta");
+        </script>
+    }
+}

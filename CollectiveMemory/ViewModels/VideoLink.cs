@@ -37,6 +37,21 @@ namespace CollectiveMemory.ViewModels
         }
 
         /// <summary>
+        /// A Dropbox share link opens a web page; with raw=1 it gives the file itself. Other links stay as they are.
+        /// </summary>
+        public static string Direct(string url)
+        {
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)
+                || uri.Host.ToLowerInvariant() is not ("dropbox.com" or "www.dropbox.com"))
+                return url;
+
+            var query = System.Web.HttpUtility.ParseQueryString(uri.Query);
+            query.Remove("dl");
+            query["raw"] = "1";
+            return $"{uri.GetLeftPart(UriPartial.Path)}?{query}";
+        }
+
+        /// <summary>
         /// Identifies an uploaded file by its first bytes (never by its name): "video/mp4", "video/webm" or null.
         /// </summary>
         public static string? SniffVideoType(ReadOnlySpan<byte> head)
@@ -48,7 +63,7 @@ namespace CollectiveMemory.ViewModels
             return null;
         }
 
-        /// <summary>An https link (or a site-relative path) to an .mp4 or .webm file.</summary>
+        /// <summary>An https link (or a site-relative path) to an .mp4, .m4v or .webm file.</summary>
         public static bool IsVideoFile(string? url, bool allowSiteRelative = false)
         {
             if (string.IsNullOrWhiteSpace(url)) return false;
@@ -63,6 +78,7 @@ namespace CollectiveMemory.ViewModels
             else return false;
 
             return path.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase)
+                || path.EndsWith(".m4v", StringComparison.OrdinalIgnoreCase)
                 || path.EndsWith(".webm", StringComparison.OrdinalIgnoreCase);
         }
     }

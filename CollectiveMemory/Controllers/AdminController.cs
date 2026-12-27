@@ -87,7 +87,7 @@ namespace CollectiveMemory.Controllers
             return View(new AdminClipsViewModel
             {
                 Clips = (result.Data ?? [])
-                    .OrderByDescending(c => c.CreatedAt).ThenBy(c => c.Id)
+                    .OrderBy(c => c.Position).ThenBy(c => c.Id)
                     .Select(ClipViewModel.From).ToList()
             });
         }
@@ -120,7 +120,7 @@ namespace CollectiveMemory.Controllers
             }
             else
             {
-                clip.VideoUrl = model.VideoUrl!.Trim();
+                clip.VideoUrl = VideoLink.Direct(model.VideoUrl!.Trim());
             }
 
             var result = await _clipService.CreateAsync(clip);
@@ -133,6 +133,51 @@ namespace CollectiveMemory.Controllers
 
             TempData["AdminMessage"] = $"Added: {model.Title.Trim()}.";
             return RedirectToAction(nameof(Clips));
+        }
+
+        [HttpGet("Clips/{id:int}/Edit")]
+        public async Task<IActionResult> EditClip(int id)
+        {
+            var clip = (await _clipService.GetByIdAsync(id)).Data;
+            return clip is null ? NotFound() : View(new ClipDetailsViewModel { Title = clip.Title, Subtitle = clip.Subtitle });
+        }
+
+        [HttpPost("Clips/{id:int}/Edit")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditClip(int id, ClipDetailsViewModel model)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var clip = (await _clipService.GetByIdAsync(id)).Data;
+            if (clip is null) return NotFound();
+
+            clip.Title = model.Title.Trim();
+            clip.Subtitle = model.Subtitle?.Trim();
+            clip.UpdatedAt = DateTime.UtcNow;
+
+            var result = await _clipService.UpdateAsync(clip);
+            if (!result.IsSuccess)
+            {
+                ModelState.AddModelError(string.Empty, "The clip could not be saved. Please try again.");
+                return View(model);
+            }
+
+            TempData["AdminMessage"] = $"Saved: {clip.Title}.";
+            return RedirectToAction(nameof(Clips));
+        }
+
+        // Called by sortable.js, which has already moved the clip on the page.
+        [HttpPost("Clips/Order")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ReorderClips([FromForm] string ids)
+        {
+            var order = new List<int>();
+            foreach (var part in ids.Split(','))
+            {
+                if (!int.TryParse(part, out var clipId)) return BadRequest();
+                order.Add(clipId);
+            }
+            return (await _clipService.ReorderAsync(order)).IsSuccess ? NoContent() : StatusCode(500);
         }
 
         [HttpPost("Clips/Delete/{id:int}")]
