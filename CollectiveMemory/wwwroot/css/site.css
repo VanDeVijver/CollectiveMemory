@@ -1018,8 +1018,31 @@ a:hover > .cm-photo-thumb {
   pointer-events: none;
 }
 
-#photoOrder {
-  position: relative; /* albums.js measures the photos from here */
+.cm-sortable {
+  position: relative; /* sortable.js measures the items from here */
+}
+
+/* clips, admin side: the same three columns as on the home page */
+.cm-clip-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .cm-clip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+  .cm-clip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.cm-clip-grid .cm-clip-card {
+  cursor: grab;
+}
+
+.cm-clip-grid .cm-clip-media {
+  position: relative; /* the buttons sit on the picture */
+  cursor: auto;
 }
 
 .cm-photo-edit {
@@ -1032,6 +1055,7 @@ a:hover > .cm-photo-thumb {
 
 .cm-photo-tools {
   position: absolute;
+  z-index: 1;
   top: 0.5rem;
   left: 0.5rem;
   display: flex;
@@ -1119,7 +1143,8 @@ a:hover > .cm-photo-thumb {
 
 /* the empty place where the dragged photo will land */
 .cm-photo-edit.is-dragging {
-  border: 3px dashed #c83b18;
+  outline: 3px dashed #c83b18; /* an outline takes no space, so the rows below stay put */
+  outline-offset: -3px;
   border-radius: 0.9rem;
   background: rgba(255, 90, 40, 0.12);
 }

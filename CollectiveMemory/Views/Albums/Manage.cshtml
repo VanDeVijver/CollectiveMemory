@@ -4,13 +4,7 @@
     ViewData["Title"] = Model.Title;
 }
 
-<svg hidden aria-hidden="true">
-    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3.5" /></symbol>
-    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" /></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8" /></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></symbol>
-</svg>
+<partial name="_AdminIcons" />
 
 <section class="cm-section">
     <div class="container">
@@ -39,7 +33,7 @@
         {
             <div class="alert alert-success">@message</div>
         }
-        <div class="alert alert-danger" id="albumError" role="alert" hidden="@(TempData.Peek("AdminError") is null)">@TempData["AdminError"]</div>
+        <div class="alert alert-danger" id="pageError" role="alert" hidden="@(TempData.Peek("AdminError") is null)">@TempData["AdminError"]</div>
 
         <form asp-action="Upload" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" id="uploadForm" class="cm-upload"
               data-max-files="@PhotoUpload.MaxFiles" data-max-file-bytes="@PhotoUpload.MaxFileBytes"
@@ -51,7 +45,7 @@
 
         <form asp-action="Reorder" asp-route-id="@Model.Id" method="post" id="orderForm" hidden></form>
 
-        <ul class="cm-photo-grid" id="photoOrder">
+        <ul class="cm-photo-grid cm-sortable" id="photoOrder">
             @foreach (var photo in Model.Photos)
             {
                 <li class="cm-photo-edit" data-id="@photo.Id">
@@ -77,5 +71,6 @@
 </section>
 
 @section Scripts {
+    <script src="~/js/sortable.js" asp-append-version="true"></script>
     <script src="~/js/albums.js" asp-append-version="true"></script>
 }

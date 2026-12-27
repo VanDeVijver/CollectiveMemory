@@ -2,16 +2,19 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CollectiveMemory.ViewModels
 {
-    public class ClipFormViewModel : IValidatableObject
+    public class ClipDetailsViewModel
     {
-        // Videos are stored in the database, so keep uploads small (a 15-30 s clip is ~1-3 MB).
-        public const long MaxVideoBytes = 25 * 1024 * 1024;
-
         [Required, StringLength(200)]
         public string Title { get; set; } = string.Empty;
 
         [StringLength(200), Display(Name = "Subtitle")]
         public string? Subtitle { get; set; }
+    }
+
+    public class ClipFormViewModel : ClipDetailsViewModel, IValidatableObject
+    {
+        // Videos are stored in the database, so keep uploads small (a 15-30 s clip is ~1-3 MB).
+        public const long MaxVideoBytes = 25 * 1024 * 1024;
 
         [Display(Name = "Video file")]
         public IFormFile? VideoFile { get; set; }
@@ -64,7 +67,7 @@ namespace CollectiveMemory.ViewModels
             else if (!VideoLink.TryYouTube(VideoUrl, out _) && !VideoLink.IsVideoFile(VideoUrl))
             {
                 yield return new ValidationResult(
-                    "Use a YouTube link, or an https link to an .mp4 or .webm file.", [nameof(VideoUrl)]);
+                    "Use a YouTube link, or a Dropbox or other https link to an .mp4, .m4v or .webm file.", [nameof(VideoUrl)]);
             }
 
             if (!string.IsNullOrWhiteSpace(PosterUrl)

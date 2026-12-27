@@ -174,6 +174,7 @@ namespace CollectiveMemory.Core.Data
                     Id = n,
                     Title = "Live at Isorex Arena",
                     Subtitle = "Gavere · Apr 2026",
+                    Position = n,
                     VideoUrl = $"/media/clips/clip-{n}.mp4",
                     PosterUrl = $"/media/clips/posters/clip-{n}.jpg",
                     CreatedAt = SeedDate

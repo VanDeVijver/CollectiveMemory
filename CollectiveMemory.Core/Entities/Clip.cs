@@ -5,6 +5,9 @@ namespace CollectiveMemory.Core.Entities
         public string Title { get; set; } = string.Empty;
         public string? Subtitle { get; set; }
 
+        // Order on the website, lowest first.
+        public int Position { get; set; }
+
         // A YouTube link, or a direct link to an .mp4/.webm file. Empty for uploaded clips.
         public string VideoUrl { get; set; } = string.Empty;
 

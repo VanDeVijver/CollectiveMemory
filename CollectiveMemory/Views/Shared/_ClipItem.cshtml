@@ -8,6 +8,20 @@
             <p class="cm-clip-meta">@Model.Subtitle</p>
         }
         <div class="cm-clip-media">
+            @if (ViewData["ClipTools"] is true)
+            {
+                <div class="cm-photo-tools">
+                    <button type="button" class="cm-photo-tool cm-photo-grip" title="Drag to reorder"
+                            aria-label="Move clip: drag, or use the arrow keys"><svg class="cm-icon" aria-hidden="true"><use href="#i-grip" /></svg></button>
+                    <a asp-controller="Admin" asp-action="EditClip" asp-route-id="@Model.Id" class="cm-photo-tool" title="Edit title"
+                       aria-label="Edit title"><svg class="cm-icon" aria-hidden="true"><use href="#i-pen" /></svg></a>
+                    <form asp-controller="Admin" asp-action="DeleteClip" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Remove this clip from the website?');">
+                        <button type="submit" class="cm-photo-tool" title="Remove clip"
+                                aria-label="Remove clip"><svg class="cm-icon" aria-hidden="true"><use href="#i-trash" /></svg></button>
+                    </form>
+                </div>
+            }
             @if (Model.YouTubeEmbedUrl is { } embed)
             {
                 <iframe class="cm-clip-video" src="@embed" title="@Model.Title" loading="lazy"
@@ -20,12 +34,5 @@
                        poster="@Model.PosterUrl" src="@(Model.VideoUrl)#t=0.1"></video>
             }
         </div>
-        @if (ViewData["ClipDelete"] is true)
-        {
-            <form asp-controller="Admin" asp-action="DeleteClip" asp-route-id="@Model.Id" method="post"
-                  onsubmit="return confirm('Remove this clip from the website?');">
-                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
-            </form>
-        }
     </div>
 </article>
