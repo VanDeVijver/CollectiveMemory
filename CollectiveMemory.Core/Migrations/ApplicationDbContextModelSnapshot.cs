@@ -23,6 +23,42 @@ namespace CollectiveMemory.Core.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Album", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Credit")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("ShowId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ShowId");
+
+                    b.ToTable("Albums");
+                });
+
             modelBuilder.Entity("CollectiveMemory.Core.Entities.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -299,6 +335,61 @@ namespace CollectiveMemory.Core.Migrations
                             Instruments = new List<string> { "Gitaar", "Vocals" },
                             Lastname = "Vermassen"
                         });
+                });
+
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Photo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AlbumId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Caption")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Height")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Width")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlbumId", "Position");
+
+                    b.ToTable("Photos");
+                });
+
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.PhotoFile", b =>
+                {
+                    b.Property<int>("PhotoId")
+                        .HasColumnType("integer");
+
+                    b.Property<byte[]>("Large")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.Property<byte[]>("Thumb")
+                        .IsRequired()
+                        .HasColumnType("bytea");
+
+                    b.HasKey("PhotoId");
+
+                    b.ToTable("PhotoFiles");
                 });
 
             modelBuilder.Entity("CollectiveMemory.Core.Entities.Setlist", b =>
@@ -683,6 +774,16 @@ namespace CollectiveMemory.Core.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Album", b =>
+                {
+                    b.HasOne("CollectiveMemory.Core.Entities.Show", "Show")
+                        .WithMany()
+                        .HasForeignKey("ShowId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Show");
+                });
+
             modelBuilder.Entity("CollectiveMemory.Core.Entities.ClipFile", b =>
                 {
                     b.HasOne("CollectiveMemory.Core.Entities.Clip", "Clip")
@@ -692,6 +793,28 @@ namespace CollectiveMemory.Core.Migrations
                         .IsRequired();
 
                     b.Navigation("Clip");
+                });
+
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Photo", b =>
+                {
+                    b.HasOne("CollectiveMemory.Core.Entities.Album", "Album")
+                        .WithMany("Photos")
+                        .HasForeignKey("AlbumId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Album");
+                });
+
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.PhotoFile", b =>
+                {
+                    b.HasOne("CollectiveMemory.Core.Entities.Photo", "Photo")
+                        .WithOne("File")
+                        .HasForeignKey("CollectiveMemory.Core.Entities.PhotoFile", "PhotoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Photo");
                 });
 
             modelBuilder.Entity("CollectiveMemory.Core.Entities.Setlist", b =>
@@ -786,9 +909,19 @@ namespace CollectiveMemory.Core.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Album", b =>
+                {
+                    b.Navigation("Photos");
+                });
+
             modelBuilder.Entity("CollectiveMemory.Core.Entities.Clip", b =>
                 {
                     b.Navigation("VideoFile");
+                });
+
+            modelBuilder.Entity("CollectiveMemory.Core.Entities.Photo", b =>
+                {
+                    b.Navigation("File");
                 });
 
             modelBuilder.Entity("CollectiveMemory.Core.Entities.Setlist", b =>

@@ -1,0 +1,81 @@
+@model CollectiveMemory.Core.Entities.Album
+@using CollectiveMemory.ViewModels
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<svg hidden aria-hidden="true">
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01" stroke-width="3.5" /></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6" /></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8" /></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></symbol>
+</svg>
+
+<section class="cm-section">
+    <div class="container">
+        <partial name="_AdminTabs" />
+
+        <p class="mb-2"><a asp-action="Index" class="text-dark">&larr; All albums</a></p>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h1 class="cm-section-title mb-0">@Model.Title</h1>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-light">Edit details</a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Delete this album AND all photos in it (' + document.querySelectorAll('#photoOrder > li').length + ')? This cannot be undone.');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete album</button>
+                </form>
+            </div>
+        </div>
+        <p class="cm-section-lead">
+            @AlbumFormViewModel.Format(Model.Date)
+            @if (Model.Credit is { } credit)
+            {
+                <text>&middot; Photos: @credit</text>
+            }
+        </p>
+
+        @if (TempData["AdminMessage"] is string message)
+        {
+            <div class="alert alert-success">@message</div>
+        }
+        <div class="alert alert-danger" id="albumError" role="alert" hidden="@(TempData.Peek("AdminError") is null)">@TempData["AdminError"]</div>
+
+        <form asp-action="Upload" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" id="uploadForm" class="cm-upload"
+              data-max-files="@PhotoUpload.MaxFiles" data-max-file-bytes="@PhotoUpload.MaxFileBytes"
+              data-max-total-bytes="@PhotoUpload.MaxTotalBytes">
+            <svg class="cm-icon" aria-hidden="true"><use href="#i-upload" /></svg>
+            <span role="status">Add photos</span>
+            <input type="file" name="photos" multiple accept="image/jpeg,image/png" aria-label="Add photos" />
+        </form>
+
+        <form asp-action="Reorder" asp-route-id="@Model.Id" method="post" id="orderForm" hidden></form>
+
+        <ul class="cm-photo-grid" id="photoOrder">
+            @foreach (var photo in Model.Photos)
+            {
+                <li class="cm-photo-edit" data-id="@photo.Id">
+                    <img class="cm-photo-thumb" src="@Url.Action("Thumb", "Photos", new { id = photo.Id })" loading="lazy"
+                         width="400" height="400" alt="@(photo.Caption ?? "Photo")" draggable="false" />
+                    <div class="cm-photo-tools">
+                        <button type="button" class="cm-photo-tool cm-photo-grip" title="Drag to reorder"
+                                aria-label="Move photo: drag, or use the arrow keys"><svg class="cm-icon" aria-hidden="true"><use href="#i-grip" /></svg></button>
+                        <button type="button" class="cm-photo-tool cm-photo-pen" title="Edit caption"
+                                aria-label="Edit caption"><svg class="cm-icon" aria-hidden="true"><use href="#i-pen" /></svg></button>
+                        <button type="button" class="cm-photo-tool cm-photo-trash" title="Remove photo" aria-label="Remove photo"
+                                data-url="@Url.Action("DeletePhoto", new { photoId = photo.Id })"><svg class="cm-icon" aria-hidden="true"><use href="#i-trash" /></svg></button>
+                    </div>
+                    <p class="cm-photo-caption">@photo.Caption</p>
+                    <form asp-action="Caption" asp-route-photoId="@photo.Id" method="post" class="cm-photo-caption-form" hidden>
+                        <input name="caption" value="@photo.Caption" maxlength="200" placeholder="Caption" aria-label="Caption" autocomplete="off" />
+                        <button type="submit" class="cm-photo-tool" title="Save caption" aria-label="Save caption"><svg class="cm-icon" aria-hidden="true"><use href="#i-save" /></svg></button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/albums.js" asp-append-version="true"></script>
+}

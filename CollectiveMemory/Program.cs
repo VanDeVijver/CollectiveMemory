@@ -68,6 +68,7 @@ namespace CollectiveMemory
             builder.Services.AddScoped<ISongService, SongService>();
             builder.Services.AddScoped<ISetlistService, SetlistService>();
             builder.Services.AddScoped<IUnavailableDayService, UnavailableDayService>();
+            builder.Services.AddScoped<IAlbumService, AlbumService>();
 
             // --- MVC ---
             builder.Services.AddControllersWithViews();

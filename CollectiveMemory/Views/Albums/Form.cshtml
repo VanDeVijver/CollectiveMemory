@@ -1,0 +1,46 @@
+@model CollectiveMemory.ViewModels.AlbumFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = Model.Id is null ? "Add an album" : "Edit album";
+}
+
+<section class="cm-section">
+    <div class="container" style="max-width: 40rem;">
+        <h1 class="cm-section-title">@ViewData["Title"]</h1>
+
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+        <form method="post" class="cm-newsletter-card">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Credit" class="form-label"></label>
+                <input asp-for="Credit" class="form-control" />
+            </div>
+            <div class="mb-4">
+                <label asp-for="ShowId" class="form-label"></label>
+                <select asp-for="ShowId" asp-items='(List<SelectListItem>)ViewData["Shows"]!' class="form-select">
+                    <option value="">No show</option>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                @if (Model.Id is { } id)
+                {
+                    <a asp-action="Manage" asp-route-id="@id" class="btn btn-outline-light">Cancel</a>
+                }
+                else
+                {
+                    <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                }
+            </div>
+        </form>
+    </div>
+</section>
