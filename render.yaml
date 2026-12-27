@@ -18,6 +18,8 @@ services:
       # Band admin login (creates the account on first start; existing accounts are never changed).
       # Set both in the Render dashboard. Password: at least 10 characters, with a digit,
       # an upper-case and a lower-case letter.
+      # Admin__Password is only needed for that first start: afterwards the band changes the password
+      # at /Account/ChangePassword and this value should be deleted from the dashboard.
       - key: Admin__Username
         sync: false
       - key: Admin__Password

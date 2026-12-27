@@ -10,6 +10,8 @@ namespace CollectiveMemory.Core.Data
     /// password would be public. An existing account is left alone, so changing the configured
     /// password later has no effect, unless <c>resetPassword</c> is set (Admin:ResetPassword=true):
     /// then the account's password is set to the configured one and any lockout is cleared.
+    /// Day-to-day changes go through /Account/ChangePassword; once the account exists,
+    /// Admin:Password can be removed from the configuration.
     /// </summary>
     public static class IdentitySeeder
     {

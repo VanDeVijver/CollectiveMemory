@@ -51,6 +51,10 @@ namespace CollectiveMemory
                     : CookieSecurePolicy.Always;
             });
 
+            // A password change signs out other sessions; the default re-check is only every 30 minutes.
+            builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+                options.ValidationInterval = TimeSpan.FromMinutes(1));
+
             // Keys live in the database: container disks are ephemeral, and losing them would
             // sign everyone out and invalidate open forms on every restart / free-plan spin-down.
             builder.Services.AddDataProtection()
