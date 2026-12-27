@@ -1,0 +1,53 @@
+@model CollectiveMemory.Core.Entities.Album
+@using CollectiveMemory.ViewModels
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="cm-section">
+    <div class="container">
+        <p class="mb-2"><a asp-action="Index" class="text-dark">&larr; All albums</a></p>
+        <h1 class="cm-section-title">@Model.Title</h1>
+        <p class="cm-section-lead">
+            @AlbumFormViewModel.Format(Model.Date)
+            @if (Model.Show is { } show)
+            {
+                <text>&middot; @show.Venue, @show.City</text>
+            }
+            @if (Model.Credit is { } credit)
+            {
+                <text>&middot; Photos: @credit</text>
+            }
+        </p>
+
+        <ul class="cm-photo-grid" id="photoGrid">
+            @for (var i = 0; i < Model.Photos.Count; i++)
+            {
+                var photo = Model.Photos[i];
+                <li>
+                    <a asp-action="Large" asp-route-id="@photo.Id" data-caption="@photo.Caption"
+                       data-width="@photo.Width" data-height="@photo.Height">
+                        <img class="cm-photo-thumb" src="@Url.Action("Thumb", new { id = photo.Id })" loading="lazy"
+                             width="400" height="400" alt="@(photo.Caption ?? $"Photo {i + 1} of {Model.Photos.Count}")" />
+                    </a>
+                </li>
+            }
+        </ul>
+
+        <partial name="_PhotoRemovalNote" />
+    </div>
+</section>
+
+<dialog class="cm-lightbox" id="lightbox" aria-label="@Model.Title">
+    <figure>
+        <img alt="" />
+        <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <button type="button" class="cm-lightbox-prev" aria-label="Previous photo">&larr;</button>
+    <button type="button" class="cm-lightbox-next" aria-label="Next photo">&rarr;</button>
+    <button type="button" class="cm-lightbox-close" aria-label="Close">&times;</button>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/lightbox.js" asp-append-version="true"></script>
+}

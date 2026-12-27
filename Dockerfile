@@ -5,11 +5,12 @@ WORKDIR /src
 # Restore first so the package layer is cached until a .csproj changes
 COPY CollectiveMemory/CollectiveMemory.csproj CollectiveMemory/
 COPY CollectiveMemory.Core/CollectiveMemory.Core.csproj CollectiveMemory.Core/
-RUN dotnet restore CollectiveMemory/CollectiveMemory.csproj
+# linux-x64 only: the image library otherwise ships its files for every platform (hundreds of MB)
+RUN dotnet restore CollectiveMemory/CollectiveMemory.csproj -r linux-x64
 
 COPY . .
 RUN dotnet publish CollectiveMemory/CollectiveMemory.csproj \
-    -c Release -o /app/publish --no-restore /p:UseAppHost=false
+    -c Release -r linux-x64 --self-contained false -o /app/publish --no-restore /p:UseAppHost=false
 
 # ---- Runtime ----
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final

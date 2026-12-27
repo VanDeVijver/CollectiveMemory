@@ -3,6 +3,7 @@
     var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
     var active = controller switch
     {
+        "Albums" => "albums",
         "Songbook" => "songbook",
         "Setlists" => "setlists",
         "Calendar" => "calendar",
@@ -13,6 +14,7 @@
 <div class="d-flex flex-wrap gap-2 mb-4">
     <a asp-controller="Admin" asp-action="Index" class="btn btn-sm @Cls("shows")">Shows</a>
     <a asp-controller="Admin" asp-action="Clips" class="btn btn-sm @Cls("clips")">Clips</a>
+    <a asp-controller="Albums" asp-action="Index" class="btn btn-sm @Cls("albums")">Albums</a>
     <a asp-controller="Songbook" asp-action="Index" class="btn btn-sm @Cls("songbook")">Songbook</a>
     <a asp-controller="Setlists" asp-action="Index" class="btn btn-sm @Cls("setlists")">Setlists</a>
     <a asp-controller="Calendar" asp-action="Index" class="btn btn-sm @Cls("calendar")">Calendar</a>

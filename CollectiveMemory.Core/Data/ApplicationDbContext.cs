@@ -22,6 +22,9 @@ namespace CollectiveMemory.Core.Data
         public DbSet<SetlistSong> SetlistSongs => Set<SetlistSong>();
         public DbSet<SongScoreFile> SongScoreFiles => Set<SongScoreFile>();
         public DbSet<UnavailableDay> UnavailableDays => Set<UnavailableDay>();
+        public DbSet<Album> Albums => Set<Album>();
+        public DbSet<Photo> Photos => Set<Photo>();
+        public DbSet<PhotoFile> PhotoFiles => Set<PhotoFile>();
 
         // Auth cookie/antiforgery keys live in the database so they survive container restarts.
         public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
@@ -105,6 +108,33 @@ namespace CollectiveMemory.Core.Data
             {
                 entity.Property(e => e.Note).HasMaxLength(200);
                 entity.HasIndex(e => e.Date).IsUnique();   // one entry per day
+            });
+
+            builder.Entity<Album>(entity =>
+            {
+                entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
+                entity.Property(e => e.Credit).HasMaxLength(200);
+                // Removing a show keeps its album.
+                entity.HasOne(e => e.Show).WithMany()
+                    .HasForeignKey(e => e.ShowId).OnDelete(DeleteBehavior.SetNull);
+            });
+
+            builder.Entity<Photo>(entity =>
+            {
+                entity.Property(e => e.Caption).HasMaxLength(200);
+                // Removing an album removes its photos (and their files) too.
+                entity.HasOne(e => e.Album).WithMany(a => a.Photos)
+                    .HasForeignKey(e => e.AlbumId).OnDelete(DeleteBehavior.Cascade);
+                entity.HasIndex(e => new { e.AlbumId, e.Position });
+            });
+
+            builder.Entity<PhotoFile>(entity =>
+            {
+                entity.HasKey(e => e.PhotoId);
+                entity.Property(e => e.Thumb).IsRequired();
+                entity.Property(e => e.Large).IsRequired();
+                entity.HasOne(e => e.Photo).WithOne(p => p.File)
+                    .HasForeignKey<PhotoFile>(e => e.PhotoId).OnDelete(DeleteBehavior.Cascade);
             });
 
             DataSeeder.Seed(builder);
