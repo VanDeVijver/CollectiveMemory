@@ -291,6 +291,25 @@ body {
   box-shadow: 12px 12px 0 rgba(38, 23, 15, 0.24);
 }
 
+/* Hero photo: as wide as the text above it, framed like the about photo */
+.cm-hero-photo {
+  max-width: 32rem;
+  margin: 2.5rem 0 0;
+}
+
+.cm-hero-photo figcaption {
+  margin-top: 1.75rem; /* clears the photo's shadow */
+  font-size: 0.85rem;
+  color: rgba(38, 23, 15, 0.72);
+}
+
+/* same shadow as the logo card; phones keep the smaller one so it fits beside the photo */
+@media (min-width: 768px) {
+  .cm-hero-photo .cm-about-photo {
+    box-shadow: 18px 18px 0 rgba(38, 23, 15, 0.24);
+  }
+}
+
 /* Keep every slide laid out (just hidden) so the carousel is always as tall as its
    tallest member card and the page doesn't jump when sliding. */
 #memberCarousel .carousel-item {
