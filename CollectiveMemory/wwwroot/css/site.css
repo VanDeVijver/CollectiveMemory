@@ -54,6 +54,21 @@ body {
   box-shadow: 0 10px 24px rgba(38, 23, 15, 0.10);
 }
 
+/* On phones the navbar's own menu button already hides these links: show them directly there,
+   instead of a second menu button inside the first menu. */
+@media (max-width: 575.98px) {
+  .cm-band-menu .dropdown-menu {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cm-band-menu .dropdown-item {
+    padding: 0.5rem 0;
+  }
+}
+
 .footer {
   color: rgba(38, 23, 15, 0.72) !important;
 }

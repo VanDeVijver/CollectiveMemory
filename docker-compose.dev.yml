@@ -1,0 +1,22 @@
+# Local development database, so testing never touches the live Neon database.
+#   Start:            docker compose -f docker-compose.dev.yml up -d
+#   Wipe and restart: docker compose -f docker-compose.dev.yml down -v   (then start again)
+# CollectiveMemory/appsettings.Development.json (not in git) must point at it:
+#   "DefaultConnection": "Host=localhost;Port=5434;Database=collectivememory;Username=dev;Password=dev"
+# The app creates the tables and the admin account on its first start.
+name: collectivememory-dev
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev # throwaway: only reachable from this computer
+      POSTGRES_DB: collectivememory
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  db-data:
