@@ -293,6 +293,7 @@ body {
 
 /* Hero photo: as wide as the text above it, framed like the about photo */
 .cm-hero-photo {
+  position: relative; /* above .cm-waves, which would tint the photo */
   max-width: 32rem;
   margin: 2.5rem 0 0;
 }
