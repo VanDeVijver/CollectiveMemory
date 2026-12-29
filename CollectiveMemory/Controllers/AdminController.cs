@@ -108,7 +108,6 @@ namespace CollectiveMemory.Controllers
             {
                 Title = model.Title.Trim(),
                 Subtitle = model.Subtitle?.Trim(),
-                PosterUrl = string.IsNullOrWhiteSpace(model.PosterUrl) ? null : model.PosterUrl.Trim(),
             };
 
             if (model.VideoFile is { Length: > 0 } upload)

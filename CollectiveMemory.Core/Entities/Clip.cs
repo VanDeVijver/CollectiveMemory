@@ -15,7 +15,7 @@ namespace CollectiveMemory.Core.Entities
         public bool HasUploadedVideo { get; set; }
         public ClipFile? VideoFile { get; set; }
 
-        // Optional preview image, only used for direct video files.
+        // No longer shown: every clip uses the same CMXL thumbnail (see _ClipItem.cshtml).
         public string? PosterUrl { get; set; }
     }
 }
